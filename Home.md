@@ -1,5 +1,10 @@
 # Explication du process
 
+Voici le DAG produit par nextflow à l'issu de l'execution du workflow : 
+
+![DAG_workflow](https://github.com/user-attachments/assets/a38ab9dd-dfd0-4f39-8418-39f9241110b0)
+
+
 ## Processus qui sont faits en amont de l'analyse
 
 Ce sont les process qui doivent être fait en amont avant d'analyser les séquences séparement. 
