@@ -194,7 +194,7 @@ La localisation des gènes est obtenue à partir du fichier d'annotation du gén
 - `subread` (Pour utiliser featurecounts) : 1.4.6-p3
 - `R package` : 3.4.1
 - `DESeq2` : 1.16.1
-- EnrichmentBrowser : 2.6.3 (cf Rapport pour justifier l'utilisation d'une version différente de celle du papier)
+- `EnrichmentBrowser` : 2.6.3 (cf Rapport pour justifier l'utilisation d'une version différente de celle du papier)
 
 ---
 
