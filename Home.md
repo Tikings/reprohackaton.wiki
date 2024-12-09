@@ -50,7 +50,7 @@ C'est un fichier qui est utilisé pour produire la deuxième figure du papier en
 # Description des étapes du process
 
 
-## 1. Récupération des séquences grâce à SRA-toolkit :
+## 1. Récupération des séquences grâce à `sra-toolkit` :
 ```sh
 fasterq-dump --threads <nb-CPUS> --progress <SRAID>
 ```
@@ -89,7 +89,7 @@ avec :
 - `-e` : Error-rate 
 - `-q` : Quality score cutoff
 - `-O`: Minimum required adapter overlap 1
-- `-a` : La sequence d'adapter qui est utilisée $\righarrow$ AGATCGGAAGAGC
+- `-a` : La sequence d'adapter qui est utilisée → AGATCGGAAGAGC
 
 À partir de ce traitement on obtient 1 fichier par fichier `fastq` : `<SRAID>_trimmed.fastq.gz`
 
@@ -100,7 +100,7 @@ Pour avoir plus d'information sur l'utilisation de la commande voici [la documen
 Avec la version 1.11 (celle du papier), la commande fonctionne bien (aussi bien avec les fichiers commpressés qu'avec ceux qui ne le sont pas). 
 
 
-## 3. Mapping avec bowtie
+## 3. Mapping avec `bowtie`
 
 On utilise la commande suivante : 
 ```sh 
@@ -122,7 +122,7 @@ La partie `<NAME>` correspond à un nom choisit par l'utilisateur
 
 L'output final de ce process est un ensemble de fichiers `bam` qui contiennent les données de séquences alignées pour chaque `SRAID`. On a donc finalement: `<NAME_SRAID>.bam`
 
-## 4. Counting des séquences : 
+## 4. Counting des séquences avec `featureCounts` : 
 
 Une fois tous les fichiers `bam` produit on peut utiliser la dernière librairie avant de passer à l'analyse sur R. \ 
 Celle ci repose sur `featureCounts` de la librairie `subread`. 
@@ -137,12 +137,18 @@ featureCounts -t gene -g ID -F GTF -s 1 -T <Nb-CPU> -a <annotation.gff> -o count
 `<BAM files>` correspond à tous les fichiers `bam` à la fois (== `*.bam`) \ 
 Et l'output final est un fichier `counts.txt` qui contient les données nécessaires à l'analyse R.
 
-## 5. Analyse R : 
+## 5. Analyse `R`: 
 
 L'analyse statistique R repose sur l'utilisation du package `DESeq2` qui nous permet de produire les MA-plots que l'on veut reproduire.
 Le script R est le script `Plotting_script.R` qui nous donne en sortie 2 fichiers : 
 - `MA_plot_1.pdf` : C'est la figure de l'annexe qui représente l'ensemble des gènes sans se focaliser sur des pathways précis.
+
+[MA_plot_1.pdf](https://github.com/user-attachments/files/18062328/MA_plot_1.pdf)
+
 - `MA_plot_enhanced.pdf` : C'est la figure 3B du papier qui représente l'expression différentielle des gènes dans certaines pathways. 
+
+[MA_plot_enhanced.pdf](https://github.com/user-attachments/files/18062332/MA_plot_enhanced.pdf)
+
 
 
 # Explication de la structure des fichiers
